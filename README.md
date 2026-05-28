@@ -20,7 +20,7 @@ jobs:
       contents: read
       pull-requests: write   # for the drift-summary PR comment
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: metaobjectsdev/meta-verify-action@v1
 ```
 
