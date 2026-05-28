@@ -61,7 +61,7 @@ Useful when the project's `package.json` pins a specific `@metaobjectsdev/cli` v
 | `cli-version` | no | `next` | Version range of `@metaobjectsdev/cli` to install. |
 | `node-version` | no | `20` | Node.js version on the runner. Anything Node 20+ works. |
 | `database-url` | no | _(unset)_ | `DATABASE_URL` for DB-drift checks. Typically a secret. |
-| `strict` | no | `true` | Fail on warnings as well as errors. |
+| `prompts-dir` | no | _(empty, uses CLI default `./prompts`)_ | Directory holding provider-resolved template text. Pass to override. |
 | `comment-on-pr` | no | `true` | Post drift summary as a PR comment on failure. |
 | `install-command` | no | _(empty)_ | Optional install command (e.g. `npm ci`, `bun install`). Skipped by default; the action only needs the CLI itself, not project deps. |
 

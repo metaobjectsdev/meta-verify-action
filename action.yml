@@ -22,10 +22,10 @@ inputs:
   database-url:
     description: 'Optional DATABASE_URL for DB-vs-metadata drift checks. Typically a secret.'
     required: false
-  strict:
-    description: 'Fail on warnings as well as errors. Defaults to true (recommended for CI).'
+  prompts-dir:
+    description: 'Directory holding the provider-resolved template text. Defaults to ./prompts (the CLI default). Pass to override.'
     required: false
-    default: 'true'
+    default: ''
   comment-on-pr:
     description: 'Post drift summary as a PR comment on failure. Requires `pull-requests: write` permission.'
     required: false
@@ -72,13 +72,13 @@ runs:
       env:
         DATABASE_URL: ${{ inputs.database-url }}
       run: |
-        STRICT_FLAG=""
-        if [ "${{ inputs.strict }}" = "true" ]; then
-          STRICT_FLAG="--strict"
+        PROMPTS_FLAG=""
+        if [ -n "${{ inputs.prompts-dir }}" ]; then
+          PROMPTS_FLAG="--prompts ${{ inputs.prompts-dir }}"
         fi
 
         set +e
-        npx --no-install meta verify $STRICT_FLAG 2>&1 | tee /tmp/meta-verify.out
+        npx --no-install meta verify $PROMPTS_FLAG 2>&1 | tee /tmp/meta-verify.out
         EXIT_CODE=${PIPESTATUS[0]}
         set -e
 
