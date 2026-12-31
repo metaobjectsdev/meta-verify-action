@@ -93,6 +93,8 @@ For local-dev feedback before commit (faster than waiting for CI), use the [pre-
 - `v1` — floating tag, always points at the latest `v1.x`. Pin to `@v1` for auto-updates within v1.
 - Breaking changes (input renames, behavior shifts) bump to `v2`.
 
+Using MetaObjects? [Tell us what you're building](https://github.com/metaobjectsdev/meta-verify-action/issues/new), and star the project if it helps you.
+
 ## License
 
 Apache 2.0 — matches the MetaObjects framework.
